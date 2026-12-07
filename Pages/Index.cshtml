@@ -1,0 +1,447 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Premium Banking | BluePeak";
+}
+
+<style>
+    :root {
+        --navy: #001f5b;
+        --blue: #006fcf;
+        --light-blue: #eaf4ff;
+        --gold: #d9b45b;
+        --text: #172b4d;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background: #fff;
+    }
+
+    .top-bar {
+        background: var(--navy);
+        color: white;
+        padding: 9px 7%;
+        font-size: 13px;
+        text-align: right;
+    }
+
+    .navbar-custom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 7%;
+        background: white;
+        border-bottom: 1px solid #e5eaf0;
+    }
+
+    .brand {
+        color: var(--navy);
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .brand span {
+        color: var(--blue);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #233653;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .nav-links a:hover {
+        color: var(--blue);
+    }
+
+    .login-btn {
+        background: var(--blue);
+        color: white !important;
+        padding: 12px 25px;
+        border-radius: 25px;
+    }
+
+    .hero {
+        background: linear-gradient(115deg, #001b50, #004b9b);
+        color: white;
+        padding: 85px 8%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        min-height: 420px;
+    }
+
+    .hero-content {
+        max-width: 570px;
+    }
+
+    .eyebrow {
+        color: #8bc9ff;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 5vw, 58px);
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 20px 0;
+    }
+
+    .hero p {
+        font-size: 18px;
+        line-height: 1.7;
+        color: #dceaff;
+        margin-bottom: 30px;
+    }
+
+    .primary-btn {
+        display: inline-block;
+        background: white;
+        color: var(--navy);
+        padding: 15px 30px;
+        border-radius: 30px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .primary-btn:hover {
+        background: #dcecff;
+        transform: translateY(-2px);
+    }
+
+    .card-visual {
+        width: 330px;
+        height: 210px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #0759a6, #001c4d);
+        border: 1px solid rgba(255,255,255,.35);
+        box-shadow: 0 25px 50px rgba(0,0,0,.3);
+        padding: 25px;
+        transform: rotate(5deg);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex-shrink: 0;
+    }
+
+    .card-logo {
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .card-chip {
+        width: 42px;
+        height: 32px;
+        background: linear-gradient(135deg, #e8d7a0, #b89a50);
+        border-radius: 6px;
+    }
+
+    .card-number {
+        font-size: 17px;
+        letter-spacing: 3px;
+    }
+
+    .card-footer {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #dceaff;
+    }
+
+    .features {
+        padding: 75px 8%;
+        text-align: center;
+    }
+
+    .section-label {
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .features h2 {
+        color: var(--navy);
+        font-size: 34px;
+        margin: 12px 0 40px;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .feature-card {
+        padding: 35px 25px;
+        border: 1px solid #e4ebf2;
+        border-radius: 14px;
+        background: white;
+        transition: .25s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(0,40,100,.09);
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--light-blue);
+        color: var(--blue);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        font-size: 26px;
+        margin: 0 auto 20px;
+    }
+
+    .feature-card h3 {
+        color: var(--navy);
+        font-size: 19px;
+        margin-bottom: 12px;
+    }
+
+    .feature-card p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .promo {
+        margin: 20px 8% 75px;
+        padding: 50px;
+        border-radius: 18px;
+        background: var(--light-blue);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .promo h2 {
+        color: var(--navy);
+        font-size: 30px;
+    }
+
+    .promo p {
+        color: #52647c;
+    }
+
+    .promo-btn {
+        display: inline-block;
+        background: var(--blue);
+        color: white;
+        padding: 14px 28px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .footer {
+        background: #001638;
+        color: #dce6f5;
+        padding: 40px 8%;
+        text-align: center;
+    }
+
+    .footer-brand {
+        font-size: 23px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .footer p {
+        color: #a8b9d2;
+        font-size: 13px;
+    }
+
+    @@media(max-width: 768px) {
+        .navbar-custom {
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .nav-links {
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .hero {
+            flex-direction: column;
+            text-align: center;
+            padding: 65px 7%;
+        }
+
+        .card-visual {
+            width: min(290px, 85%);
+            height: 185px;
+        }
+
+        .feature-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .promo {
+            flex-direction: column;
+            text-align: center;
+            padding: 35px 20px;
+        }
+    }
+</style>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    Welcome to BluePeak Premium Banking
+</div>
+
+<!-- Navigation -->
+<nav class="navbar-custom">
+    <div class="brand">BLUE<span>PEAK</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#offers">Special Offers</a>
+        <a href="#contact">Contact</a>
+        <a href="#login" class="login-btn">Log In</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">Experience More</div>
+
+        <h1>Life is better with premium benefits.</h1>
+
+        <p>
+            Discover a smarter way to manage your lifestyle.
+            Enjoy exclusive experiences, premium services,
+            and benefits designed around you.
+        </p>
+
+        <a href="#benefits" class="primary-btn">
+            Explore Benefits →
+        </a>
+    </div>
+
+    <!-- Demo Credit Card -->
+    <div class="card-visual">
+        <div class="card-logo">BLUEPEAK</div>
+
+        <div class="card-chip"></div>
+
+        <div class="card-number">
+            DEMO •••• 2026
+        </div>
+
+        <div class="card-footer">
+            <span>Premium Member</span>
+            <span>DEMO CARD</span>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="features" id="benefits">
+
+    <div class="section-label">Membership Benefits</div>
+
+    <h2>More value in every moment.</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>Exclusive Rewards</h3>
+            <p>
+                Discover exciting rewards and special offers
+                designed to make everyday purchases more valuable.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✈</div>
+            <h3>Travel Privileges</h3>
+            <p>
+                Explore premium travel experiences, curated
+                destinations, and lifestyle opportunities.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">♧</div>
+            <h3>Premium Protection</h3>
+            <p>
+                Experience convenient account management
+                and enhanced security features.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Promotional Section -->
+<section class="promo" id="offers">
+
+    <div>
+        <div class="section-label">Discover BluePeak</div>
+
+        <h2>Make every experience extraordinary.</h2>
+
+        <p>
+            Explore the possibilities of premium membership
+            and discover what is waiting for you.
+        </p>
+    </div>
+
+    <a href="#contact" class="promo-btn">
+        Learn More →
+    </a>
+
+</section>
+
+<!-- Footer -->
+<footer class="footer" id="contact">
+
+    <div class="footer-brand">BLUEPEAK</div>
+
+    <p>
+        Premium experiences. Exceptional possibilities.
+    </p>
+
+    <p>
+        © @DateTime.Now.Year BluePeak Demo Project.
+        All rights reserved.
+    </p>
+
+    <p>
+        This is a demonstration website and is not affiliated
+        with American Express.
+    </p>
+
+</footer>
