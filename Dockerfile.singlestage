@@ -1,11 +1,10 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0
 WORKDIR /src
-COPY  *.csproj .
+COPY *.csproj .
 RUN dotnet restore
 COPY . .
-RUN dotnet publish -c Release -o app/publish
+RUN dotnet publish -c Release -o /app/publish
 WORKDIR /app/publish
-ENV  ASPNETCORE_URLS= http://+:5189
-EXPOSE 5189
-ENTRYPOINT ["dotnet", "AmexLandingPage.dll"]
+ENV ASPNETCORE_URLS=http://+:5000
+EXPOSE 5000
 ENTRYPOINT ["dotnet", "AmexLandingPage.dll"]
